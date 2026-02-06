@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  server:
+    build: .
+    container_name: remin-server
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb+srv://windows:test1234@cluster0.pwxlept.mongodb.net/remin_app
+      - JWT_SECRET=remin_secret_key_2024_change_this_in_production
+      - PORT=3000
+      - MAILRU_USER=akzhigitnurkeldi@inbox.ru
+      - MAILRU_PASS=VR4FMiG4lTvWyYQuFnsF
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    restart: unless-stopped
